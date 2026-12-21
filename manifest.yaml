@@ -1,0 +1,15 @@
+# SaladCloud ComfyUI API manifest
+# Models/custom nodes are downloaded at container startup (before_start
+# blocks readiness until done). Keep this list small: every entry adds
+# cold-start time on a fresh node.
+
+custom_nodes:
+  - comfyui-impact-pack
+
+models:
+  before_start:
+    # WAI-illustrious-SDXL v17.0 (same checkpoint as Drive's MOSS stack).
+    # Source: Hugging Face mirror of Civitai model 827184, version 2883731.
+    - url: https://huggingface.co/fenyadim/waiIllustriousSDXL_v170/resolve/main/waiIllustriousSDXL_v170.safetensors
+      local_path: /opt/ComfyUI/models/checkpoints/waiIllustriousSDXL_v170.safetensors
+  after_start: []
