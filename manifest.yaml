@@ -5,11 +5,18 @@
 
 custom_nodes:
   - comfyui-impact-pack
+  - https://github.com/cubiq/ComfyUI_IPAdapter_plus
 
 models:
   before_start:
     # WAI-illustrious-SDXL v17.0 (same checkpoint as Drive's MOSS stack).
-    # Source: Hugging Face mirror of Civitai model 827184, version 2883731.
     - url: https://huggingface.co/fenyadim/waiIllustriousSDXL_v170/resolve/main/waiIllustriousSDXL_v170.safetensors
       local_path: /opt/ComfyUI/models/checkpoints/waiIllustriousSDXL_v170.safetensors
+    # IP-Adapter Plus SDXL (character reference) + CLIP Vision ViT-H.
+    - url: https://huggingface.co/h94/IP-Adapter/resolve/main/sdxl_models/ip-adapter-plus_sdxl_vit-h.safetensors
+      local_path: /opt/ComfyUI/models/ipadapter/ip-adapter-plus_sdxl_vit-h.safetensors
+    - url: https://huggingface.co/h94/IP-Adapter/resolve/main/sdxl_models/ip-adapter-plus-face_sdxl_vit-h.safetensors
+      local_path: /opt/ComfyUI/models/ipadapter/ip-adapter-plus-face_sdxl_vit-h.safetensors
+    - url: https://huggingface.co/h94/IP-Adapter/resolve/main/models/image_encoder/model.safetensors
+      local_path: /opt/ComfyUI/models/clip_vision/CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors
   after_start: []
