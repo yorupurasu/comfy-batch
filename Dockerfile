@@ -5,6 +5,9 @@ ENV UV_HTTP_TIMEOUT=300 PIP_DEFAULT_TIMEOUT=300 NO_COLOR=1
 # Bake Impact Pack + Subpack + IP-Adapter into the image so startup
 # does not install custom nodes (that timed out / took ~5 min).
 RUN set -eux; \
+    apt-get update; \
+    apt-get install -y --no-install-recommends libgl1 libglib2.0-0; \
+    rm -rf /var/lib/apt/lists/*; \
     ls /opt/ComfyUI; \
     which python3; python3 --version; \
     python3 -c "import torch; print(torch.__version__)"; \
@@ -17,7 +20,6 @@ RUN set -eux; \
     python3 -m pip install --no-cache-dir \
       -r /opt/ComfyUI/custom_nodes/ComfyUI-Impact-Pack/requirements.txt \
       -r /opt/ComfyUI/custom_nodes/ComfyUI-Impact-Subpack/requirements.txt; \
-    python3 /opt/ComfyUI/custom_nodes/ComfyUI-Impact-Pack/install.py || true; \
     python3 -c "import ultralytics, segment_anything, cv2; print('impact deps ok')"; \
     ls /opt/ComfyUI/custom_nodes
 
