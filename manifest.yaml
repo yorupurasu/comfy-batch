@@ -1,10 +1,10 @@
-# SaladCloud ComfyUI API manifest
-# Models/custom nodes are downloaded at container startup (before_start
-# blocks readiness until done). Keep this list small: every entry adds
-# cold-start time on a fresh node.
+# SaladCloud ComfyUI API manifest (baked-Impact variant)
+# Impact Pack + Subpack are baked into the image (see Dockerfile),
+# so they are NOT listed under custom_nodes here: listing them would
+# re-download/reinstall at startup, which is what timed out.
+# IP-Adapter stays a startup clone (it succeeded on first boot).
 
 custom_nodes:
-  - comfyui-impact-pack
   - https://github.com/cubiq/ComfyUI_IPAdapter_plus
 
 models:
@@ -19,4 +19,8 @@ models:
       local_path: /opt/ComfyUI/models/ipadapter/ip-adapter-plus-face_sdxl_vit-h.safetensors
     - url: https://huggingface.co/h94/IP-Adapter/resolve/main/models/image_encoder/model.safetensors
       local_path: /opt/ComfyUI/models/clip_vision/CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors
+    # Face detector for FaceDetailer (UltralyticsDetectorProvider).
+    # ~52 MB. File presence at Bingsu/adetailer main verified 2026-12-27.
+    - url: https://huggingface.co/Bingsu/adetailer/resolve/main/face_yolov8m.pt
+      local_path: /opt/ComfyUI/models/ultralytics/bbox/face_yolov8m.pt
   after_start: []
