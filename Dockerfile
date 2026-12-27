@@ -1,4 +1,4 @@
-FROM ghcr.io/saladtechnologies/comfyui:comfy0.7.0-api1.16.1-torch2.8.0-cuda12.8-runtime
+FROM ghcr.io/saladtechnologies/comfyui-api:comfy0.7.0-api1.16.1-torch2.8.0-cuda12.8-runtime
 
 ENV UV_HTTP_TIMEOUT=300 PIP_DEFAULT_TIMEOUT=300 NO_COLOR=1
 
