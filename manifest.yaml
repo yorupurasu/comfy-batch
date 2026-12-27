@@ -1,26 +1,11 @@
-# SaladCloud ComfyUI API manifest (baked-Impact variant)
-# Impact Pack + Subpack are baked into the image (see Dockerfile),
-# so they are NOT listed under custom_nodes here: listing them would
-# re-download/reinstall at startup, which is what timed out.
-# IP-Adapter stays a startup clone (it succeeded on first boot).
+# SaladCloud ComfyUI API manifest (baked-everything variant, 2026-12-27)
+# Custom nodes (Impact Pack, Subpack, IP-Adapter) and all models are
+# baked into the image (see Dockerfile). Nothing is downloaded at
+# startup: manifest HF downloads crash comfyui-api 1.16.1 while
+# parsing hf CLI output (observed 2026-12-27 restart loop).
 
-custom_nodes:
-  - https://github.com/cubiq/ComfyUI_IPAdapter_plus
+custom_nodes: []
 
 models:
-  before_start:
-    # WAI-illustrious-SDXL v17.0 (same checkpoint as Drive's MOSS stack).
-    - url: https://huggingface.co/fenyadim/waiIllustriousSDXL_v170/resolve/main/waiIllustriousSDXL_v170.safetensors
-      local_path: /opt/ComfyUI/models/checkpoints/waiIllustriousSDXL_v170.safetensors
-    # IP-Adapter Plus SDXL (character reference) + CLIP Vision ViT-H.
-    - url: https://huggingface.co/h94/IP-Adapter/resolve/main/sdxl_models/ip-adapter-plus_sdxl_vit-h.safetensors
-      local_path: /opt/ComfyUI/models/ipadapter/ip-adapter-plus_sdxl_vit-h.safetensors
-    - url: https://huggingface.co/h94/IP-Adapter/resolve/main/sdxl_models/ip-adapter-plus-face_sdxl_vit-h.safetensors
-      local_path: /opt/ComfyUI/models/ipadapter/ip-adapter-plus-face_sdxl_vit-h.safetensors
-    - url: https://huggingface.co/h94/IP-Adapter/resolve/main/models/image_encoder/model.safetensors
-      local_path: /opt/ComfyUI/models/clip_vision/CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors
-    # Face detector for FaceDetailer (UltralyticsDetectorProvider).
-    # ~52 MB. File presence at Bingsu/adetailer main verified 2026-12-27.
-    - url: https://huggingface.co/Bingsu/adetailer/resolve/main/face_yolov8m.pt
-      local_path: /opt/ComfyUI/models/ultralytics/bbox/face_yolov8m.pt
+  before_start: []
   after_start: []
